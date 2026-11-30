@@ -11,10 +11,10 @@ For Android builds, see the [Android Nix guide](../mobile/nix/README.md) and the
 
 ## Source baseline
 
-The packaging targets upstream stable **v1.4.272**, commit
-`6272306c5a5a59ed1c6b604896610bfadde180cc`, with Electron 43.8.10, Bun 1.4.4
+The packaging targets upstream stable **v1.4.284**, commit
+`d02f63665294434d86853308bdff93e484b43ca2`, with Electron 45.4.1, Bun 1.4.4
 and pnpm 12.18.0. The build runs on nixpkgs' Node 24.22.2; the package bundles
-upstream's pinned Node 24.22.1. This release builds and bundles three C helpers
+upstream's pinned Node 24.22.3. This release builds and bundles three C helpers
 on Linux: the Wayland/X11 clipboard helper, the provider-exec helper and the
 journal file lock. Nix builds them against upstream's glibc ABI floor and
 prepares their caches using upstream's fingerprints. If a prepared helper no
@@ -139,7 +139,10 @@ Merge the upstream release tag, then measure each fixed-output hash in
 `flake.nix` again: the `electronRelease` hashes, the desktop dependency hash and
 the mobile-web dependency hash. If upstream changed `packageManager`, update the
 pnpm version and hash in `mobile/nix/pnpm.nix` first, because the dependency
-archives depend on it.
+archives depend on it. If upstream changed `NODE_RUNTIME_PIN` in
+`src/shared/node-runtime/node-runtime-pin.ts`, update `nodeVersion` and the
+Node archive and headers SHA-256 values in `nix/desktop.nix`; the build asserts
+they equal upstream's pin.
 
 `electronRelease` holds the Electron version with the hashes of its Linux zip
 (`x86_64-linux`) and its Node headers (`headers`). The build asserts that the
@@ -197,7 +200,7 @@ The verification uses its own Xvfb display and fresh profile, rather than your e
 It writes a JSON result and a screenshot to the results directory.
 Checks include the exact Electron release, GTK file-chooser schema discovery, inherited tool precedence, final native executable loading, the installed helper behaviour in the table above and the updater's handling of the `nix` package-type marker.
 The journal-file-lock check needs a directory on ext4, XFS, Btrfs or ZFS; it tries `TMPDIR` first, then the results directory.
-The build also checks ANGLE library search paths; hardware GPU acceleration and interactive dialogs still need testing in a real desktop session.
+The build also checks the Electron executable's ANGLE library search paths; hardware GPU acceleration and interactive dialogs still need testing in a real desktop session.
 
 The fork's `Nix desktop` workflow runs the same build and verification on a GitHub-hosted runner.
 See the [CI policy](FORK-CI.md) for what that workflow covers.

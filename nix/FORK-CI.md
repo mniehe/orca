@@ -14,7 +14,6 @@ not reproduced by cloning the repository.
 
 - `adhoc-mac-build.yml`
 - `agent-state-rules-publish.yml`
-- `daily-mac-build.yml`
 - `dev-channel-win-build.yml`
 - `dev-channel-win-publish.yml`
 - `homebrew-bump.yml`
@@ -38,19 +37,13 @@ not reproduced by cloning the repository.
 - `ci-closed-pr-caches.yml`
 - `ci-runner-demand.yml`
 - `ci-xterm-cache.yml`
-- `unit-module-cache.yml`
 
 ### Benchmarks and optional automation
 
 - `computer-task-benchmark.yml`
 - `issue-os-labeler.yaml`
 - `pr-test-loc.yml`
-- `preflight-benchmark.yml`
-- `preflight-critical-path-benchmark.yml`
 - `pullfrog.yml`
-- `release-javascript-benchmark.yml`
-- `unit-module-cache-benchmark.yml`
-- `windows-native-preparation-benchmark.yml`
 
 ## Retained workflows without schedules
 
