@@ -202,7 +202,9 @@ try {
       Boolean(
         window.api?.updater &&
         document.body?.innerText.includes('Projects') &&
-        document.body.innerText.includes('Tasks')
+        // New profiles get the app rail, where Tasks is an icon button named by aria-label.
+        (document.body.innerText.includes('Tasks') ||
+          document.querySelector('[aria-label="Tasks"]'))
       ),
     undefined,
     { timeout: 45000 }
