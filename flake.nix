@@ -29,7 +29,7 @@
     };
     pnpmDeps = import ./nix/desktop-deps.nix {
       inherit pkgs pnpm src;
-      hash = "sha256-wPqoNcUt5RY989Iq6DiSO5UPlFChoWfJXWgcULzrdzs=";
+      hash = "sha256-MiBgfDmcnmffh1MW3cY4lNtuXyu7VdNzWvnnVJ8qD5A=";
     };
     mobilePnpmDeps = import ./nix/desktop-deps.nix {
       inherit pkgs pnpm src;
