@@ -42,10 +42,10 @@
       # Electron assets belong to the release they were measured for; nix/desktop.nix
       # asserts the key equals package.json's Electron version.
       electronRelease = {
-        version = "43.8.10";
+        version = "45.4.1";
         hashes = {
-          x86_64-linux = "sha256-ZXmY6NZ1rv0W9iS0dx57no9t401sEav8nPkNVYlK3FM=";
-          headers = "sha256-6Qo5ZsPP//2F7o3AlxGCAlfNiw6CCLOMpvhdrU7gj1Q=";
+          x86_64-linux = "sha256-4dB3x6CH1+NENQ6gxc0rfcWvPZv3l5R0844PwaVguHU=";
+          headers = "sha256-FuXHL3qWiQQ4ESH6Krfhf6/vDtjLPhB6ejy+614ysQM=";
         };
       };
       buildCommit = nixpkgs.lib.removeSuffix "-dirty" (self.rev or self.dirtyRev or "unknown");
