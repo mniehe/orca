@@ -250,14 +250,14 @@ in
       postFixup = ''
         # Preserve dlopen search paths after the standard RPATH shrink step.
         autoPatchelf "$out/lib/orca"
-        for library in libEGL.so libGLESv2.so; do
-          rpath="$(patchelf --print-rpath "$out/lib/orca/$library")"
-          for required in ${lib.escapeShellArgs angleRunpaths}; do
-            case ":$rpath:" in
-              *":$required:"*) ;;
-              *) echo "$library is missing its dlopen search path: $required" >&2; exit 1 ;;
-            esac
-          done
+        # Electron 44 and later link ANGLE into the main executable instead of
+        # shipping libEGL.so and libGLESv2.so, so the executable does the dlopen.
+        rpath="$(patchelf --print-rpath "$out/lib/orca/orca-ide")"
+        for required in ${lib.escapeShellArgs angleRunpaths}; do
+          case ":$rpath:" in
+            *":$required:"*) ;;
+            *) echo "orca-ide is missing its ANGLE dlopen search path: $required" >&2; exit 1 ;;
+          esac
         done
         test "$(head -n 1 "$out/lib/orca/resources/bin/orca-ide")" = '#!${pkgs.bash}/bin/bash'
         "$out/lib/orca/resources/node-runtime/bin/node" --version
