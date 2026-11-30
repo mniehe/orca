@@ -27,14 +27,14 @@
     exit 1
   '';
   node = pkgs.nodejs_24;
-  nodeVersion = "24.22.1";
+  nodeVersion = "24.22.3";
   nodeArchive = pkgs.fetchurl {
     url = "https://nodejs.org/dist/v${nodeVersion}/node-v${nodeVersion}-linux-x64.tar.gz";
-    sha256 = "eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c";
+    sha256 = "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2";
   };
   nodeHeaders = pkgs.fetchurl {
     url = "https://nodejs.org/dist/v${nodeVersion}/node-v${nodeVersion}-headers.tar.gz";
-    sha256 = "322e0a27db9088093ab8347bdc8c7e0aaa21dc9ed548390bf06b394494c09267";
+    sha256 = "bc93bde109befc916a62348caae708a48f9550150d786398fea2d773607c18da";
   };
   python = pkgs.python3.withPackages (ps: [ps.pygobject3]);
   runtimeLibraries = with pkgs; [
@@ -187,8 +187,8 @@ in
           import { NODE_RUNTIME_PIN, NODE_RUNTIME_ASSETS } from "./src/shared/node-runtime/node-runtime-pin.ts";
           import assert from "node:assert/strict";
           assert.equal(NODE_RUNTIME_PIN.version, "${nodeVersion}");
-          assert.equal(NODE_RUNTIME_PIN.headers.sha256, "322e0a27db9088093ab8347bdc8c7e0aaa21dc9ed548390bf06b394494c09267");
-          assert.equal(NODE_RUNTIME_ASSETS["linux-x64-glibc"].archiveSha256, "eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c");
+          assert.equal(NODE_RUNTIME_PIN.headers.sha256, "bc93bde109befc916a62348caae708a48f9550150d786398fea2d773607c18da");
+          assert.equal(NODE_RUNTIME_ASSETS["linux-x64-glibc"].archiveSha256, "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2");
         '
         node -e '
           const fs = require("node:fs"), path = require("node:path");
